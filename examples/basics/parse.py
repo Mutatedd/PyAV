@@ -41,3 +41,9 @@ while True:
     # the parser.
     if not chunk:
         break
+
+# Draining the parser yields the last packet. The decoder can still be
+# holding frames for presentation reordering, for example with B-frames.
+if codec.is_open:
+    for frame in codec.decode(None):
+        print("       ", frame)
